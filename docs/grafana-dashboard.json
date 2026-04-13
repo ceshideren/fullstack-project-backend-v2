@@ -1,0 +1,32 @@
+{
+  "title": "Backend-v2 Dashboard",
+  "panels": [
+    {
+      "title": "HTTP Requests Total",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(backend_v2_http_requests_total[5m])"
+        }
+      ]
+    },
+    {
+      "title": "P99 Request Duration",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(backend_v2_http_request_duration_seconds_bucket[5m])) by (le))"
+        }
+      ]
+    },
+    {
+      "title": "Error Rate",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(rate(backend_v2_http_requests_total{status=~\"5..\"}[5m])) / sum(rate(backend_v2_http_requests_total[5m]))"
+        }
+      ]
+    }
+  ]
+}

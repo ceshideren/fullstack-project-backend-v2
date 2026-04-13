@@ -1,0 +1,59 @@
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 依赖
+node_modules/
+.pnp
+.pnp.js
+
+# 包管理锁文件（根据使用的包管理器选择）
+# npm
+package-lock.json
+# yarn
+# yarn.lock
+# pnpm（通常不需要锁文件在 git 中）
+# pnpm-lock.yaml
+
+# 测试
+coverage/
+
+# 构建输出
+dist/
+build/
+
+# 日志
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# Prisma
+node_modules/.prisma/
+
+# Prisma 迁移（可选，根据团队需求）
+# prisma/migrations/
+
+# 调试
+.node-debug*
+
+# TypeScript 缓存
+*.tsbuildinfo
+
+# 临时文件
+tmp/
+temp/
